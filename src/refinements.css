@@ -1,0 +1,124 @@
+.flow-progress {
+  margin-bottom: 24px;
+  padding: 15px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.flow-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.flow-caption strong { color: var(--teal); }
+.flow-progress ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.flow-progress li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 3px solid #e1ebe7;
+  padding-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.step-number, .deduction-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #edf3f0;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+}
+.flow-progress .current, .flow-progress .past { border-color: var(--teal); color: var(--teal); }
+.flow-progress .current { font-weight: 750; }
+.current .step-number, .past .step-number { background: var(--teal); color: white; }
+.flow-nav { justify-content: space-between; }
+.deduction-card { padding: 20px; }
+.deduction-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.deduction-heading p, .deduction-row p { font-size: 13px; margin-top: 3px; }
+.deduction-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.deduction-number { background: var(--pale); color: var(--teal); }
+.deduction-row strong { font-size: 15px; }
+.deduction-row b { white-space: nowrap; }
+.deduction-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  background: var(--pale);
+  color: #086b60;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.deduction-total strong { white-space: nowrap; font-size: 18px; }
+.deduction-card + .demo-note { border: 1px solid #c8e6dc; }
+.main-footer {
+  align-items: flex-start;
+  color: #45675e;
+  background: #edf6f2;
+  border: 1px solid #c8e6dc;
+  border-radius: 13px;
+  padding: 13px 15px;
+  font-size: 13px;
+}
+.main-footer svg { color: var(--teal); margin-top: 2px; }
+.menu-backdrop { display: none; }
+.mobile-step-label { display: none; }
+@media (max-width: 850px) {
+  .flow-progress ol { gap: 5px; }
+  .flow-progress li { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 680px) {
+  .mobile-head { position: sticky; top: 0; }
+  .menu-backdrop { display: block; position: fixed; inset: 62px 0 0; z-index: 4; background: #142d3b40; }
+  .sidebar.open {
+    position: fixed;
+    top: 62px;
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .flow-progress { padding: 13px; margin-bottom: 18px; }
+  .flow-progress li { align-items: center; padding-top: 7px; }
+  .flow-progress li > span:not(.step-number) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mobile-step-label { display: inline; }
+  .flow-caption { font-size: 12px; }
+  .deduction-card { padding: 15px; }
+  .deduction-row { grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; }
+  .deduction-row b { grid-column: 2; }
+  .deduction-total { flex-wrap: wrap; }
+  .hero-copy h2 { max-width: 100%; }
+  .hero .art { top: 5px; width: 75px; opacity: .55; }
+  .row { align-items: flex-start; }
+  .row strong { flex-shrink: 0; }
+}
