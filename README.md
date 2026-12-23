@@ -17,7 +17,7 @@ To check the production build, run `npm run build`. Run `npm run preview` to ser
 
 ## Demo journey
 
-The dashboard opens after verification. Start the pre-admission check or use the navigation to visit the policy reader, medical timeline, assessment, cost estimator and claim checklist. The continuation buttons guide you through the review screens. Checklist selections remain available during the current session and reset on refresh.
+The dashboard opens after verification. Start the pre-admission check or use the navigation to visit the policy reader, medical timeline, assessment, cost estimator and claim checklist. The continuation buttons guide you through the review screens. Demo sign-in and checklist selections persist in browser storage until sign-out or storage is cleared.
 
 The scenario is fixed to 23 December 2026 for the 18-day countdown. All policy, hospital and payment details are fictional and illustrative. No insurer, hospital, authentication or AI services are connected. The assessment and estimates do not guarantee claim approval.
 
@@ -29,6 +29,8 @@ vite.config.js      Vite configuration
 src/
   main.jsx          App, shared components and seven screens
   data.js           Local sample policy, timeline and documents
+  demoSession.js    Demo session and browser navigation
+  estimate.js       Illustrative cost calculations
   style.css         Responsive styling
   refinements.css   Journey and cost breakdown styling
   design.css        Shared visual and responsive refinements
