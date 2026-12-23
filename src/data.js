@@ -11,3 +11,10 @@ export const timeline = [
   ['December 2026', 'Knee replacement surgery advised', 'Doctor recommended planned surgery.'],
 ];
 export const documents = ['Health insurance policy copy', 'Patient ID proof', "Doctor’s consultation and surgery recommendation", 'Previous medical records', 'Diagnostic reports and X-rays', 'Hospital admission estimate', 'Pre-authorisation form'];
+export const policyStart = '2024-04-01';
+export const waitingMonths = 36;
+export function waitingAnniversary() {
+  const date = new Date(policyStart + 'T00:00:00Z');
+  date.setUTCMonth(date.getUTCMonth() + waitingMonths);
+  return new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(date);
+}

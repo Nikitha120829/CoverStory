@@ -208,3 +208,34 @@ h3 { font-size: 18px; font-weight: 650; }
   .login-guide { margin-top: 13px; padding-top: 10px; font-size: 13px; }
   .login-intro > p { font-size: 15px; }
 }
+
+.room-select {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 16px 20px 18px;
+}
+.room-select legend { padding: 0 6px; font-size: 17px; font-weight: 650; }
+.room-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.room-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.room-options label.selected { background: var(--pale); border-color: var(--teal); }
+.room-options input { accent-color: var(--teal); width: 18px; height: 18px; flex-shrink: 0; }
+.room-options span, .room-options small { display: block; }
+.room-options small { margin-top: 2px; }
+.room-select > p { font-size: 14px; margin-top: 13px; }
+.clause { border-top: 1px solid #e7d9bc; margin-top: 12px; padding: 10px 0; }
+.clause summary { cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 650; padding: 7px 0; }
+.clause small { display: block; margin: 5px 0; }
+.clause p { margin: 5px 0; }
+@media (max-width: 680px) {
+  .room-select { padding: 12px; }
+  .room-options { grid-template-columns: 1fr; }
+}
